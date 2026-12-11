@@ -1,7 +1,7 @@
 public class Order
 {
-    private const double DomesticShipping = 5.00;
-    private const double InternationalShipping = 35.00;
+    private double _domesticShipping = 5.00;
+    private double _internationalShipping = 35.00;
 
     private List<Product> _products = new List<Product>();
     private Customer _customer;
@@ -18,7 +18,7 @@ public class Order
 
     public double GetShippingCost()
     {
-        return _customer.LivesInUSA() ? DomesticShipping : InternationalShipping;
+        return _customer.LivesInUSA() ? _domesticShipping : _internationalShipping;
     }
 
     public double GetTotalPrice()

@@ -22,6 +22,7 @@ public class Product
     {
         return _productId;
     }
+
     public double GetTotalCost()
     {
         return _price * _quantity;
