@@ -31,10 +31,24 @@ class Program
         video4.AddComment(new Comment("Nora L.", "Super clear instructions, thank you."));
         videos.Add(video4);
 
+        int totalComments = 0;
+        Video mostCommented = videos[0];
+
         foreach (Video video in videos)
         {
             video.Display();
             Console.WriteLine();
+
+            totalComments += video.GetNumberOfComments();
+            if (video.GetNumberOfComments() > mostCommented.GetNumberOfComments())
+            {
+                mostCommented = video;
+            }
         }
+
+        Console.WriteLine("========== SUMMARY ==========");
+        Console.WriteLine($"Videos tracked: {videos.Count}");
+        Console.WriteLine($"Total comments: {totalComments}");
+        Console.WriteLine($"Most commented: {mostCommented.GetTitle()} ({mostCommented.GetNumberOfComments()} comments)");
     }
 }
